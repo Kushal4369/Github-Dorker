@@ -33,16 +33,40 @@ function runAllDorks() {
         }
     }
 
-    // Open all links in new tabs with delay to avoid popup blocking
-    let i = 0;
-    const openInterval = setInterval(() => {
-        if (i >= generatedURLs.length) {
-            clearInterval(openInterval);
-        } else {
-            window.open(generatedURLs[i], '_blank');
-            i++;
+}
+
+function OpenURLs() {
+        // Open all links in new tabs with delay to avoid popup blocking
+        let i = 0;
+        const openInterval = setInterval(() => {
+            if (i >= generatedURLs.length) {
+                clearInterval(openInterval);
+            } else {
+                window.open(generatedURLs[i], '_blank');
+                i++;
+            }
+        }, 500); // delay per tab
+
+    }
+
+function exportPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.setFontSize(12);
+    doc.text('GitHub Dork URLs:', 10, 10);
+
+    let y = 20;
+    for (let i = 0; i < generatedURLs.length; i++) {
+        const link = generatedURLs[i];
+        if (y > 280) {
+            doc.addPage();
+            y = 20;
         }
-    }, 500); // delay per tab
+        doc.textWithLink(`${i + 1}. ${link}`, 10, y, { url: link });
+        y += 10;
+    }
+
+    doc.save('github_dork_urls.pdf');
 }
 
 function downloadCSV() {
@@ -73,4 +97,6 @@ function copyToClipboard() {
     }).catch(err => {
         alert('Failed to copy: ' + err);
     });
+
+
 }

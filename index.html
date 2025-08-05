@@ -10,7 +10,8 @@
 
 <body>
     <div class="container fade-in">
-        <h1 class="slide-down">⚙️ GitHub Dorking Tool</h1>
+        <h1 class="slide-down">⚙️ GitHub Dorking Tool </h1>
+        <p>- Kushal Sharma</p>
 
         <label>Keywords (comma separated):</label>
         <input type="text" id="keyword" placeholder="e.g., aws, company">
@@ -33,7 +34,11 @@
             <button onclick="runAllDorks()">Generate & Search</button>
             <button onclick="downloadCSV()">Export to CSV</button>
             <button onclick="copyToClipboard()">Copy to Clipboard</button>
+            <button onclick="exportPDF()">Export to PDF</button>
+            <button onclick="OpenURLs()">Open URLs</button>
         </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
         <h2>🔗 Generated URLs:</h2>
         <div id="logArea" class="link-list"></div>
