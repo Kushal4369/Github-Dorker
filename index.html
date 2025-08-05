@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>GitHub Dorking Tool</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container fade-in">
+        <h1 class="slide-down">⚙️ GitHub Dorking Tool</h1>
+
+        <label>Keywords (comma separated):</label>
+        <input type="text" id="keyword" placeholder="e.g., aws, company">
+
+        <label>Select Predefined Dorks:</label>
+        <select id="dorkSelect" multiple size="6">
+            <option value="filename:.env">filename:.env</option>
+            <option value="password">password</option>
+            <option value="api_key">api_key</option>
+            <option value="extension:json">extension:json</option>
+            <option value="AWS_SECRET_ACCESS_KEY">AWS_SECRET_ACCESS_KEY</option>
+            <option value="private_key">private_key</option>
+        </select>
+
+        <label>Custom Dorks (one per line):</label>
+        <textarea id="customDorks" placeholder="e.g., smtp\ntoken\nauth" rows="5" cols="10"></textarea>
+
+
+        <div class="button-group fade-in">
+            <button onclick="runAllDorks()">Generate & Search</button>
+            <button onclick="downloadCSV()">Export to CSV</button>
+            <button onclick="copyToClipboard()">Copy to Clipboard</button>
+        </div>
+
+        <h2>🔗 Generated URLs:</h2>
+        <div id="logArea" class="link-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
